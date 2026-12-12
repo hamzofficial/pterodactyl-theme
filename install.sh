@@ -80,9 +80,9 @@ cp "$REPO_DIR/templates/base-core.blade.php" "$BASE"
 cp "$REPO_DIR/templates/auth-core.blade.php" "$AUTH"
 
 # 3. orb di halaman admin (patch idempotent, ga nimpa layout)
-if [ -x "$REPO_DIR/admin-patch.sh" ]; then
+if [ -f "$REPO_DIR/admin-patch.sh" ]; then
   echo "[3/8] Patch orb untuk halaman /admin..."
-  "$REPO_DIR/admin-patch.sh" || echo "[!] Patch admin gagal, lanjut (orb tetap jalan di halaman user)"
+  bash "$REPO_DIR/admin-patch.sh" || echo "[!] Patch admin gagal, lanjut (orb tetap jalan di halaman user)"
 else
   echo "[3/8] admin-patch.sh ga ada, skip"
 fi
