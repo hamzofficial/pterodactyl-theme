@@ -4,8 +4,7 @@
 #  (pin tag + verifikasi SHA256 + dry-run + rollback)
 #
 #  Pakai:
-#    curl -fsSL https://raw.githubusercontent.com/alfathzero/\
-#pterodactyl-theme/v1.1.15/quick-install.sh -o /tmp/pti.sh
+#    curl -fsSL https://raw.githubusercontent.com/hamzofficial/pterodactyl-theme/v1.1.16/quick-install.sh -o /tmp/pti.sh
 #    bash /tmp/pti.sh --dry-run
 #    sudo bash /tmp/pti.sh --yes
 #
