@@ -30,7 +30,7 @@
 set -euo pipefail
 
 REPO="hamzofficial/pterodactyl-theme"
-DEFAULT_REF="v1.1.15"
+DEFAULT_REF="v1.1.16"
 DEFAULT_PANEL="/var/www/pterodactyl"
 MIN_PANEL="1.11.0"
 MIN_PHP="8.0.0"
