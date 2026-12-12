@@ -87,35 +87,40 @@ else
   echo "[3/8] admin-patch.sh ga ada, skip"
 fi
 
-# 4. backend musik per akun (controller + route + storage privat)
+
+# 4. backend musik per akun
 if [ "${SKIP_MUSIC:-0}" = "1" ]; then
   echo "[4/8] SKIP_MUSIC=1 — backend musik dilewati"
-elif [ -x "$REPO_DIR/music-install.sh" ]; then
-  echo "[4/8] Pasang backend orb musik per akun..."
-  "$REPO_DIR/music-install.sh"
+elif [ -f "$REPO_DIR/music-install.sh" ]; then
+  echo "[4/8] Pasang backend musik..."
+  bash "$REPO_DIR/music-install.sh"
 else
-  echo "[4/8] music-install.sh ga ada, skip"
+  echo "[!] music-install.sh tidak ditemukan!"
+  exit 1
 fi
 
-# 5. leaderboard resource server (collector + route + cron)
+# 5. leaderboard
 if [ "${SKIP_LEADERBOARD:-0}" = "1" ]; then
-  echo "[5/8] SKIP_LEADERBOARD=1 — leaderboard dilewati"
-elif [ -x "$REPO_DIR/leaderboard-install.sh" ]; then
-  echo "[5/8] Pasang leaderboard resource server..."
-  "$REPO_DIR/leaderboard-install.sh"
+  echo "[5/8] Leaderboard dilewati"
+elif [ -f "$REPO_DIR/leaderboard-install.sh" ]; then
+  echo "[5/8] Pasang leaderboard..."
+  bash "$REPO_DIR/leaderboard-install.sh"
 else
-  echo "[5/8] leaderboard-install.sh ga ada, skip"
+  echo "[!] leaderboard-install.sh tidak ditemukan!"
+  exit 1
 fi
 
-# 6. widget dashboard (status jaringan, server saya, kuota, node health)
+# 6. widget dashboard
 if [ "${SKIP_WIDGETS:-0}" = "1" ]; then
-  echo "[6/8] SKIP_WIDGETS=1 — widget dashboard dilewati"
-elif [ -x "$REPO_DIR/widgets-install.sh" ]; then
+  echo "[6/8] Widget dilewati"
+elif [ -f "$REPO_DIR/widgets-install.sh" ]; then
   echo "[6/8] Pasang widget dashboard..."
-  "$REPO_DIR/widgets-install.sh"
+  bash "$REPO_DIR/widgets-install.sh"
 else
-  echo "[6/8] widgets-install.sh ga ada, skip"
+  echo "[!] widgets-install.sh tidak ditemukan!"
+  exit 1
 fi
+
 
 # 7. clear cache view
 echo "[7/8] Clear view cache..."
