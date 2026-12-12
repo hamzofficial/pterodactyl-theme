@@ -29,7 +29,7 @@ Skrip ini ambil **tag rilis** (`v1.1.15`), bukan `main`, jadi kode yang diekseku
 
 **Cara paling cepat**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alfathzero/pterodactyl-theme/v1.1.15/quick-install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/hamzofficial/pterodactyl-theme/v1.1.16/quick-install.sh | sudo bash
 ```
 Installer langsung tanya di terminal:
 1. deteksi panel,
@@ -40,28 +40,28 @@ Installer langsung tanya di terminal:
 
 **Non-interaktif**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alfathzero/pterodactyl-theme/v1.1.15/quick-install.sh | sudo bash -s -- --all --main-admin-id 6 --shop-url "https://t.me/toko-kamu" --yes
+curl -fsSL https://raw.githubusercontent.com/hamzofficial/pterodactyl-theme/v1.1.16/quick-install.sh | sudo bash -s -- --all --main-admin-id 6 --shop-url "https://t.me/toko-kamu" --yes
 ```
 `--all` sudah termasuk tema + roles + gembok + maintenance + Chat Room + Foto Profil.
 Tema saja: tambah `--theme-only`. Lewati chat: `--no-chat`. Lewati profil: `--no-profile`.
 
 **Audit / dry-run**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alfathzero/pterodactyl-theme/v1.1.15/quick-install.sh -o /tmp/pti.sh
+curl -fsSL [https://raw.githubusercontent.com/hamzofficial/pterodactyl-theme/v1.1.16/quick-install.sh] -o /tmp/pti.sh
 bash /tmp/pti.sh --dry-run
 sudo bash /tmp/pti.sh
 ```
 
 **Uninstall**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alfathzero/pterodactyl-theme/v1.1.15/quick-uninstall.sh | sudo bash
+curl -fsSL [https://raw.githubusercontent.com/hamzofficial/pterodactyl-theme/v1.1.16/quick-uninstall.sh] | sudo bash
 ```
 Default cabut **tema + roles + gembok + maintenance + Chat Room + Foto Profil** (data role, tabel chat, file avatar, & kolom profil disimpan). `--purge-all` untuk hapus tabel/kolom roles + state maintenance + tabel `chat_*` + data profil, `--theme-only` untuk cabut tema saja (roles/chat/profil dibiarkan), `--no-chat` biarkan chat, `--keep-profile` biarkan profil.
 
 Flag:
 ```
 --panel DIR            lokasi panel (default /var/www/pterodactyl)
---ref REF              tag lain, mis. v1.1.15
+--ref REF              tag lain, mis. v1.1.16
 --shop-url URL         link Shop Bot (wajib, tidak ada default)
 --all                  tema + roles + gembok + maintenance + Chat Room + Foto Profil (wajib --main-admin-id)
 --theme-only           pasang tema saja, tanpa roles/chat/gembok/profil
